@@ -1,0 +1,45 @@
+﻿@using MvcAutoLot.DataAccessLayer.Models
+
+@model IEnumerable<Inventory>
+
+@helper ShowInventory(Inventory inventory)
+{
+    @inventory.Make<text>-</text>@inventory.Color<text>(</text>@inventory.Name<text>)</text>
+}
+
+@functions
+{
+    public IList<Inventory> SortCars(IList<Inventory> inventories)
+    {
+        List<Inventory> orderedByNameInventories = inventories.OrderBy(i => i.Name).Select(i => i).ToList();
+        return orderedByNameInventories;
+    }
+}
+
+@{
+    ViewBag.Title = "Index";
+    Func<dynamic, object> b = @<strong>@item</strong>;
+}
+
+<h2>Index</h2>
+
+<p>
+    @Html.ActionLink("Create New", "Create")
+</p>
+
+<table class="table">
+    <tr>
+        <th>@Html.DisplayNameFor(model => model.Make)</th>
+        <th>@Html.DisplayNameFor(model => model.Color)</th>
+        <th>@Html.DisplayNameFor(model => model.Name)</th>
+        <th></th>
+    </tr>
+
+    @*Это будет жирным шрифтом: @b("Foo")*@
+    @foreach (Inventory item in SortCars(Model.ToList()))
+    {
+        @*@ShowInventory(item)*@
+        @* Явное использование шаблона отображения InventoriesDisplayTemplate. *@
+        @Html.DisplayFor(modelItem => item, "InventoriesDisplayTemplate")
+    }
+</table>

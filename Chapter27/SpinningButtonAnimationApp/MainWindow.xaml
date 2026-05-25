@@ -1,0 +1,64 @@
+﻿<Window x:Class="SpinningButtonAnimationApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:SpinningButtonAnimationApp"
+        mc:Ignorable="d"
+        Title="Animations in C#" Height="450" Width="800" WindowStartupLocation="CenterScreen">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+
+        <Button Name="SpinnerButton" Height="50" Width="100" Content="I Spin!" FontSize="16"
+                MouseEnter="SpinnerButton_MouseEnter" Click="SpinnerButton_Click"/>
+
+        <Label Grid.Column="1" Content="Interesting..." FontSize="16">
+            <Label.Triggers>
+                <EventTrigger RoutedEvent="Label.MouseLeftButtonDown">
+                    <EventTrigger.Actions>
+                        <BeginStoryboard>
+                            <Storyboard TargetProperty="FontSize">
+                                <DoubleAnimation From="16" To="100" Duration="0:0:4" RepeatBehavior="Forever" AutoReverse="True"/>
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </EventTrigger.Actions>
+                </EventTrigger>
+            </Label.Triggers>
+        </Label>
+
+        <Button Grid.Row="1" Height="40" Width="100" FontSize="16" FontFamily="Verdana" Content="OK!">
+            <Button.Triggers>
+                <EventTrigger RoutedEvent="Button.Loaded">
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <StringAnimationUsingKeyFrames RepeatBehavior="Forever" Storyboard.TargetProperty="Content" Duration="0:0:4">
+                                <DiscreteStringKeyFrame Value="" KeyTime="0:0:0" />
+                                <DiscreteStringKeyFrame Value="O" KeyTime="0:0:0.5" />
+                                <DiscreteStringKeyFrame Value="OK" KeyTime="0:0:3" />
+                                <DiscreteStringKeyFrame Value="OK!" KeyTime="0:0:3.5" />
+                            </StringAnimationUsingKeyFrames>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </EventTrigger>
+            </Button.Triggers>
+        </Button>
+
+        <Grid Grid.Column="1" Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+
+            <Label Grid.Column="0" Height="30" Width="100" Content="I'm moving!" Style="{StaticResource IncreaseHeightAnimationStyle}"/>
+            <Ellipse Grid.Column="1" Height="30" Width="100" Fill="Blue" Style="{StaticResource IncreaseHeightAnimationStyle}"/>
+        </Grid>
+    </Grid>
+</Window>

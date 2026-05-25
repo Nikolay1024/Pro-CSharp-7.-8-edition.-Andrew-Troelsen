@@ -1,0 +1,38 @@
+﻿<Window x:Class="WpfStyles.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WpfStyles"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800" WindowStartupLocation="CenterScreen">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+
+        <StackPanel>
+            <Label Content="Label" Style="{StaticResource BasicControlStyle}" Width="250"/>
+            <Button Content="Button" Style="{StaticResource BasicControlStyle}" Width="250" Cursor="Help"/>
+            <Button Content="Button" Style="{StaticResource BigGreenButtonStyle}"/>
+            <!-- TextBox с применением стандартного стиля в файле App.xaml. -->
+            <TextBox Text="TextBox"/>
+            <!-- Style="{x:Null}" - отказ от применения стандартного стиля. -->
+            <TextBox Text="TextBox" Style="{x:Null}" Width="250"/>
+            <!-- Применение стиля RotateBigGreenButtonStyle производного от BigGreenButtonStyle. -->
+            <Button Content="Button" Style="{StaticResource RotateBigGreenButtonStyle}"/>
+            <!-- Применение стиля, выполняющего анимацию (увелечения ширины) при наступлении события (наведения мыши). -->
+            <Button Content="Button" Style="{StaticResource GrowingButtonStyle}"/>
+        </StackPanel>
+
+        <!-- Установка стиля в коде C#. -->
+        <StackPanel Grid.Column="1" Orientation="Vertical" Margin="0,0,0,50">
+            <Label Content="Please Pick a Style for this Button" Height="50" FontSize="16"/>
+            <ListBox Name="StylesListBox" Height="120" Width="160" Background="LightBlue"
+                     SelectionChanged="StylesListBox_SelectionChanged"/>
+            <Button Name="StyleButton" Height="100" Width="100" Content="Button"/>
+        </StackPanel>
+    </Grid>
+</Window>

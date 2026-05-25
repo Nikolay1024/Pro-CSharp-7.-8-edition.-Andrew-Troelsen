@@ -1,0 +1,37 @@
+﻿@model IEnumerable<Inventory>
+
+@functions
+{
+    public IList<Inventory> SortCars(IList<Inventory> inventories)
+    {
+        List<Inventory> orderedByNameInventories = inventories.OrderBy(i => i.Name).Select(i => i).ToList();
+        return orderedByNameInventories;
+    }
+}
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h2>Index</h2>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.Make)</th>
+            <th>@Html.DisplayNameFor(model => model.Color)</th>
+            <th>@Html.DisplayNameFor(model => model.Name)</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (Inventory item in SortCars(Model.ToList()))
+        {
+            @* Явное использование шаблона отображения InventoriesDisplayTemplate. *@
+            @Html.DisplayFor(modelItem => item, "InventoriesDisplayTemplate")
+        }
+    </tbody>
+</table>

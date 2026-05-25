@@ -1,0 +1,33 @@
+﻿<Window x:Class="ButtonTemplate.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:ButtonTemplate"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800" WindowStartupLocation="CenterScreen">
+
+    <StackPanel Orientation="Horizontal">
+        <Button Name="Button1" Width="100" Height="100" Click="Button1_Click">
+            <Button.Template>
+                <ControlTemplate>
+                    <Grid Name="controlLayout">
+                        <Ellipse Fill="Orange"/>
+                        <Label VerticalAlignment="Center" HorizontalAlignment="Center" Content="Button1" FontWeight="Bold" FontSize="20"/>
+                    </Grid>
+                </ControlTemplate>
+            </Button.Template>
+        </Button>
+        <Button Name="Button2" Width="100" Height="100" Background="Yellow" Content="Button2"
+                Template="{StaticResource RoundButtonTemplate}"/>
+        <Button Name="Button3" Width="100" Height="100" Background="LightGreen" Content="Button3"
+                Template="{StaticResource RoundButtonTemplate}"/>
+
+        <!-- Применяется шаблон, который использует элемент ContentPresenter для отображения содержимого любой сложности. -->
+        <Button Name="Button4" Width="100" Height="100" Background="LightBlue" Content="Button4" FontWeight="Bold" FontSize="14"
+                Template="{StaticResource NewRoundButtonTemplate}"/>
+
+        <!-- Применяется стиль RoundButtonStyle, который определяет стандартные свойства и ссылается на шаблон NewRoundButtonTemplate. -->
+        <Button Name="Button5" Content="Button5" Style="{StaticResource RoundButtonStyle}"/>
+    </StackPanel>
+</Window>

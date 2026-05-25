@@ -1,0 +1,21 @@
+﻿<Window x:Class="WpfPanelsApp.DockPanelWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WpfPanelsApp"
+        mc:Ignorable="d"
+        Title="DockPanelWindow" Height="350" Width="400">
+    
+    <DockPanel LastChildFill ="True" Background="AliceBlue">
+        <!-- Стыковать элементы к панели -->
+        <Label DockPanel.Dock ="Top" Name="lblInstruction" FontSize="15" Content="Enter Car Information"/>
+        <Label DockPanel.Dock ="Left" Name="lblMake" Content="Make"/>
+        <TextBox DockPanel.Dock ="Left" Name="txtMake" Width="19"/>
+        <Label DockPanel.Dock ="Right" Name="lblColor" Content="Color"/>
+        <TextBox DockPanel.Dock ="Right" Name="txtColor" Width="19"/>
+        <Label DockPanel.Dock ="Bottom" Name="lblName" Content="Name"/>
+        <TextBox DockPanel.Dock ="Bottom" Name="txtName"/>
+        <Button Name="btnOK" Content="OK"/>
+    </DockPanel>
+</Window>

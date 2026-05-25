@@ -1,0 +1,84 @@
+﻿<Window x:Class="WpfMvvm.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        DataContext="{Binding ViewModel, RelativeSource={RelativeSource Self}}"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WpfMvvm"
+        mc:Ignorable="d"
+        Title="Fun With MVVM!" Height="450" Width="800" WindowStartupLocation="CenterScreen">
+
+    <Grid IsSharedSizeScope="True" Margin="5, 0, 5, 5">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" SharedSizeGroup="CarLabels"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Label Grid.Column="0" Content="Vehicle"/>
+            <ComboBox Name="CarsComboBox" Grid.Column="1" DisplayMemberPath="Name" ItemsSource="{Binding Cars}"/>
+        </Grid>
+
+        <Grid Name="DetailsGrid" Grid.Row="1" DataContext="{Binding ElementName=CarsComboBox, Path=SelectedItem}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" SharedSizeGroup="CarLabels"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <Label Grid.Column="0" Grid.Row="0" Content="Id"/>
+            <TextBox Grid.Column="1" Grid.Row="0" Text="{Binding Path=Id}"/>
+            <Label Grid.Column="0" Grid.Row="1" Content="Make"/>
+            <TextBox Grid.Column="1" Grid.Row="1" Text="{Binding Path=Make, ValidatesOnDataErrors=True}"/>
+            <Label Grid.Column="0" Grid.Row="2" Content="Color"/>
+            <TextBox Grid.Column="1" Grid.Row="2" Text="{Binding Path=Color, ValidatesOnDataErrors=True}"/>
+            <Label Grid.Column="0" Grid.Row="3" Content="Pet Name"/>
+            <TextBox Grid.Column="1" Grid.Row="3" Text="{Binding Path=Name, ValidatesOnDataErrors=True}"/>
+
+            <StackPanel Grid.Column="0" Grid.ColumnSpan="2" Grid.Row="4" HorizontalAlignment="Right" Orientation="Horizontal"
+                        Margin="0, 5, 0, 5">
+                <Button Name="ChangeColorButton" Content="Change Color" Margin="5, 0, 5, 0" Padding="4, 2"
+                        Command="{Binding
+                            Path=DataContext.ChangeColorCommand,
+                            RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type Window}}}"
+                        CommandParameter="{Binding ElementName=CarsComboBox, Path=SelectedItem}"/>
+                <Button Name="AddCarButton" Content="Add Car" Margin="5, 0, 5, 0" Padding="4, 2"
+                        Command="{Binding
+                            Path=DataContext.AddCarCommand,
+                            RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type Window}}}"
+                        CommandParameter="{Binding ElementName=CarsComboBox, Path=ItemsSource}"/>
+                <Button Name="DeleteCarButton" Content="Delete Car" Margin="5, 0, 5, 0" Padding="4, 2"
+                        Command="{Binding
+                            Path=DataContext.DeleteCarCommand,
+                            RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type Window}}}"
+                        CommandParameter="{Binding ElementName=CarsComboBox, Path=SelectedItem}"/>
+            </StackPanel>
+
+            <Label Grid.Column="0" Grid.Row="5" Content="Is Changed"/>
+            <CheckBox Grid.Column="1" Grid.Row="5" VerticalAlignment="Center" Margin="10, 0, 0, 0" IsEnabled="False"
+                      IsChecked="{Binding Path=IsChanged, ValidatesOnDataErrors=True}"/>
+
+            <ListBox Grid.Column="0" Grid.ColumnSpan="2" Grid.Row="6"
+                     ItemsSource="{Binding ElementName=DetailsGrid, Path=(Validation.Errors)}">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <ListBox ItemsSource="{Binding Path=ErrorContent}"/>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </Grid>
+    </Grid>
+</Window>

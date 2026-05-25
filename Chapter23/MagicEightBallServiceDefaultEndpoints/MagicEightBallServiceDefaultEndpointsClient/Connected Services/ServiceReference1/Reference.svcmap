@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" ID="5ba87e89-9fe6-4768-ba29-bd694ec14bc2" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://localhost:8081/MagicEightBallServiceDefaultEndpoints" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="MagicEightBallServiceDefaultEndpoints.disco" MetadataType="Disco" ID="fe2045f5-8751-4cda-82cf-1d6568959a3a" SourceId="1" SourceUrl="http://localhost:8081/MagicEightBallServiceDefaultEndpoints?disco" />
+    <MetadataFile FileName="MagicEightBallServiceDefaultEndpoints.xsd" MetadataType="Schema" ID="13eed796-c922-416a-b63c-219338f5a61a" SourceId="1" SourceUrl="http://localhost:8081/MagicEightBallServiceDefaultEndpoints?xsd=xsd0" />
+    <MetadataFile FileName="MagicEightBallServiceDefaultEndpoints.wsdl" MetadataType="Wsdl" ID="e2167b90-d6fc-4e71-a7cd-6eb06635a792" SourceId="1" SourceUrl="http://localhost:8081/MagicEightBallServiceDefaultEndpoints?wsdl" />
+    <MetadataFile FileName="MagicEightBallServiceDefaultEndpoints1.wsdl" MetadataType="Wsdl" ID="891c766a-d3f7-40a9-873b-529ca6e5f8d5" SourceId="1" SourceUrl="http://localhost:8081/MagicEightBallServiceDefaultEndpoints?wsdl=wsdl0" />
+    <MetadataFile FileName="MagicEightBallServiceDefaultEndpoints1.xsd" MetadataType="Schema" ID="f0900235-45ef-412f-b360-dd312499359a" SourceId="1" SourceUrl="http://localhost:8081/MagicEightBallServiceDefaultEndpoints?xsd=xsd1" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>
